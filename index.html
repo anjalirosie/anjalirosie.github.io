@@ -13,6 +13,7 @@
   a { color: #1a5fb4; }
   .project { margin-bottom: 34px; }
   .project img { max-width: 100%; border: 1px solid #ddd; margin-top: 8px; }
+  .project p { margin: 6px 0; }
   .small { color: #666; font-size: 14px; }
   .cake { margin: 10px 0 0; width: 240px; }
   .cake img { width: 100%; border-radius: 6px; }
@@ -49,56 +50,64 @@
 
 <div class="project">
   <h3><a href="https://github.com/anjalirosie/ros2-patrol-robot">ROS 2 patrol robot</a></h3>
-  A ROS 2 package with a small 2D simulator (odometry, TF, lidar) and a node that drives around waypoints and avoids obstacles using the lidar. Has a pause service and integration tests.
+  <p>Imagine a security robot doing laps around a building. It has a list of spots to visit, and if something's in the way it goes around it instead of crashing. That's what this is, just in a simple simulated room.</p>
+  <p>Technical side: a ROS 2 package with a 2D simulator node (odometry, TF, lidar) and a patrol node that follows waypoints and avoids obstacles using the lidar scan. It has a pause service and integration tests.</p>
   <div class="small">ROS 2 Jazzy, Python, Docker</div>
   <img src="assets/patrol.gif" alt="robot patrolling a room" loading="lazy">
 </div>
 
 <div class="project">
   <h3><a href="https://github.com/anjalirosie/pid-vs-mpc-control">PID vs MPC</a></h3>
-  Path tracking for a car-like robot. MPC got 0.12 m average error vs 0.48 m for a tuned PID, mostly because it plans ahead.
+  <p>Two ways to keep a self-driving car on the road. One just reacts when it drifts off the line. The other looks ahead and starts turning before the corner. I raced them on the same track to see which one stays closer to the line.</p>
+  <p>Technical side: PID vs model predictive control on a kinematic bicycle model. MPC got 0.12 m average error vs 0.48 m for a tuned PID, mostly because it plans ahead.</p>
   <div class="small">Python, cvxpy</div>
   <img src="assets/tracking.gif" alt="PID and MPC following a track" loading="lazy">
 </div>
 
 <div class="project">
   <h3><a href="https://github.com/anjalirosie/robot-localization">Particle filter and EKF localization</a></h3>
-  Estimating a robot's position from drifting odometry and landmark measurements. The particle filter can find the robot without knowing where it started.
+  <p>A robot's wheels slip, so after a while it has no idea where it actually is. This is like dropping someone in a room blindfolded, then letting them peek at a few landmarks until they figure out where they're standing.</p>
+  <p>Technical side: a particle filter and an EKF that fuse noisy odometry with landmark range/bearing measurements. The particle filter can find the robot even without knowing where it started.</p>
   <div class="small">Python, numpy</div>
   <img src="assets/particle_filter.gif" alt="particle filter converging" loading="lazy">
 </div>
 
 <div class="project">
   <h3><a href="https://github.com/anjalirosie/path-planning">Path planning</a></h3>
-  A*, Dijkstra and RRT* on grid maps. The C++ version of A* is about 20x faster than the Python one.
+  <p>Basically Google Maps for a robot. You give it a map with walls and a goal, and it finds a short path that doesn't hit anything.</p>
+  <p>Technical side: A*, Dijkstra and RRT* on grid maps. I also rewrote A* in C++ and it runs about 20x faster than the Python version.</p>
   <div class="small">Python, C++</div>
   <img src="assets/rrt_star.gif" alt="RRT* tree in a maze" loading="lazy">
 </div>
 
 <div class="project">
   <h3><a href="https://github.com/anjalirosie/robot-arm-kinematics">Robot arm kinematics</a></h3>
-  Forward kinematics, Jacobians and inverse kinematics for a planar arm and a UR5. The C++/Eigen IK takes about 0.08 ms.
+  <p>If you want a robot arm to grab a cup, you know where the cup is, but you have to work out how to bend every joint to get the hand there. This project does that math.</p>
+  <p>Technical side: forward kinematics, Jacobians and numerical inverse kinematics for a planar arm and a UR5 (DH parameters). The C++/Eigen version of the IK takes about 0.08 ms.</p>
   <div class="small">Python, C++, Eigen</div>
   <img src="assets/ur5_ik.gif" alt="UR5 arm moving" loading="lazy">
 </div>
 
 <div class="project">
   <h3><a href="https://github.com/anjalirosie/aruco-pose-estimation">Camera calibration and ArUco markers</a></h3>
-  Calibrating a camera and figuring out where it is from markers on a wall, tested on rendered images where the true position is known (about 3 mm error).
+  <p>Those square QR-code-looking stickers you see in robotics labs let a camera figure out exactly where it is in the room. This project teaches a camera to do that, and checks how accurate it is.</p>
+  <p>Technical side: camera calibration plus ArUco marker pose estimation with OpenCV, tested on rendered images where the true camera position is known (about 3 mm error).</p>
   <div class="small">Python, OpenCV</div>
   <img src="assets/localization.gif" alt="camera localizing from markers" loading="lazy">
 </div>
 
 <div class="project">
   <h3><a href="https://github.com/anjalirosie/fridge-tracker">Fridge tracker</a></h3>
-  Finds food in (simulated) fridge photos, classifies it with a small CNN, tracks when each item showed up, and warns before it expires.
+  <p>Everyone has found something gross in the back of the fridge. This keeps track of what's in there and how long it's been there, and warns you before it goes bad.</p>
+  <p>Technical side: finds items in (simulated) fridge photos with background subtraction, classifies them with a small PyTorch CNN, tracks them across days, and flags items close to their shelf life.</p>
   <div class="small">Python, PyTorch, OpenCV</div>
   <img src="assets/fridge_week.gif" alt="fridge items with freshness boxes" loading="lazy">
 </div>
 
 <div class="project">
   <h3><a href="https://github.com/anjalirosie/posture-coach">Posture coach</a></h3>
-  Uses MediaPipe pose from a webcam to notice when you've been slouching for a while and nudge you.
+  <p>I was always slouching, to the point where my mom almost got me a back brace or a neck brace. So I built something that watches my posture while I study and nudges me when I've been slouching for a while, without nagging every time I look down at my phone.</p>
+  <p>Technical side: MediaPipe pose landmarks from a webcam, turned into posture features, a small classifier calibrated to the person, and smoothing so it only nudges after sustained slouching.</p>
   <div class="small">Python, MediaPipe</div>
   <img src="assets/session.gif" alt="posture score over a study session" loading="lazy">
 </div>
