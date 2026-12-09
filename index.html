@@ -14,13 +14,29 @@
   .project { margin-bottom: 34px; }
   .project img { max-width: 100%; border: 1px solid #ddd; margin-top: 8px; }
   .small { color: #666; font-size: 14px; }
+  .top { display: flex; gap: 24px; align-items: center; }
+  .me { width: 170px; height: 170px; object-fit: cover; border-radius: 50%; flex-shrink: 0; }
+  @media (max-width: 560px) { .top { flex-direction: column; text-align: center; } }
 </style>
 </head>
 <body>
 
-<h1>Anjali Komaranchath</h1>
-<p>I'm a student interested in robotics software and computer vision. I'm looking for a Summer 2027 internship.</p>
-<p><a href="https://github.com/anjalirosie">GitHub</a> | <a href="https://www.linkedin.com/in/anjalikomaranchath">LinkedIn</a> | <a href="mailto:anjalikomaranchath@gmail.com">anjalikomaranchath@gmail.com</a></p>
+<div class="top">
+  <img class="me" src="assets/me.jpg" alt="photo of Anjali">
+  <div>
+    <h1>Anjali Komaranchath</h1>
+    <p>hi! I'm a sophomore studying computer engineering, and I'm looking for a software internship in robotics for Summer 2027.</p>
+    <p><a href="https://github.com/anjalirosie">GitHub</a> | <a href="https://www.linkedin.com/in/anjalikomaranchath">LinkedIn</a> | <a href="mailto:anjalikomaranchath@gmail.com">anjalikomaranchath@gmail.com</a></p>
+  </div>
+</div>
+
+<h2>What I'm into</h2>
+<p>Mostly robots. I like the part where code has to deal with the real world being messy: sensors that drift, wheels that slip, cameras that aren't calibrated. A lot of my projects are about that question of "where is the robot, and how does it get where it's going", so localization, planning and control.</p>
+<p>I'm also really into computer vision, especially using cameras as a sensor for robots (pose estimation, calibration, tracking things over time). And I've been getting into AI/ML, mostly small models that solve one specific, kind of boring everyday problem well, like the fridge tracker and posture coach below.</p>
+<p>Some more specific things I want to get deeper into: embedded systems and microcontrollers (getting code running on the actual hardware, not just in sim), robot arms and manipulation (my arm kinematics project is where that started), and humanoid robots, which I think are one of the coolest problems in robotics right now.</p>
+
+<h2>Outside of tech</h2>
+<p>I play tennis, I love baking, and I travel whenever I get the chance.</p>
 
 <h2>Projects</h2>
 
@@ -80,6 +96,6 @@
   <img src="assets/session.gif" alt="posture score over a study session" loading="lazy">
 </div>
 
-<p class="small">Last updated December 2026</p>
+<p class="small">Last updated December 2026 · Code for all projects is on <a href="https://github.com/anjalirosie">GitHub</a></p>
 </body>
 </html>
