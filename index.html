@@ -49,6 +49,13 @@
 <h2>Projects</h2>
 
 <div class="project">
+  <h3><a href="https://github.com/anjalirosie/uart-fifo">uart + fifo in systemverilog</a></h3>
+  <p>a chip that types back whatever you type at it. sounds useless, and honestly kind of is, but every microcontroller you've plugged into a laptop talks like this, and building it in hardware means catching bits off a wire with no clock attached.</p>
+  <div class="small">systemverilog, cocotb, python</div>
+  <img src="assets/uart_wave.png" alt="waveform of bytes going in on rx and coming back out on tx" loading="lazy">
+</div>
+
+<div class="project">
   <h3><a href="https://github.com/anjalirosie/ros2-patrol-robot">ROS 2 patrol robot</a></h3>
   <p>Imagine a security robot doing laps around a building. It has a list of spots to visit, and if something's in the way it goes around it instead of crashing. That's what this is, just in a simple simulated room.</p>
   <p>Here an ROS 2 package with a 2D simulator node (odometry, TF, lidar) and a patrol node that follows waypoints and avoids obstacles using the lidar scan. It has a pause service and integration tests.</p>
